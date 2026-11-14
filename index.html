@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuman Energy - Catálogo Técnico</title>
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="site-body">
+
+    <!-- ==========================================
+       CABECERA PRINCIPAL (LOGOTIPO Y MENÚ DE NAVEGACIÓN)
+       ========================================== -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="brand-container">
+                <div class="logo-area">
+                    <img src="img/logo.png" alt="Cuman Energy Logo" class="logo-img" onerror="this.style.display='none'">
+                    <span class="fluid-text">
+                        <span class="text-white-fluid">CUMAN</span> 
+                        <span class="text-green-fluid">ENERGY</span>
+                    </span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" id="navInicio">Inicio</a></li>
+                    <li><a href="#" id="navProductos">Productos</a></li>
+                    <li><a href="#" id="navNosotros">Acerca de Cuman</a></li>
+                    <li><a href="#" id="navContacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ESLOGAN PRINCIPAL -->
+    <section class="hero-slogan-section">
+        <h2 class="slogan-hero">ENERGÍA INTELIGENTE PARA TODA NICARAGUA</h2>
+    </section>
+
+    <!-- ==========================================
+       SECCIÓN DE INICIO: HERO SLIDER Y PROYECTOS DESTACADOS
+       ========================================== -->
+    <section id="heroSliderSection" class="hero-slider-container view-panel">
+        
+        <!-- Contenedor del Slider Superior (Expandido y Difuminado) -->
+        <div class="slider-wrapper" id="sliderWrapperContainer">
+            
+            <!-- Slide 1: Edificio Verde -->
+            <div class="slide-item active" data-index="0">
+                <img src="img/slider2-3.jpg" alt="Energía Solar Cuman" class="slide-bg" onerror="this.src='img/fondo.jpg'">
+            </div>
+
+            <!-- Slide 2: Grupo de Logos / Marcas -->
+            <div class="slide-item" data-index="1">
+                <div class="slide-multi-group">
+                    <img src="img/logo primario2.png" alt="Imagen 1" onerror="this.src='img/produc.png'">
+                </div>
+            </div>
+
+            <!-- Slide 3: Lavandería Industrial -->
+            <div class="slide-item" data-index="2">
+                <img src="img/produc.png" alt="Lavandería Industrial Cuman" class="slide-bg" onerror="this.src='img/fondo.jpg'">
+            </div>
+
+            <!-- Slide 4: Cuadrícula de Aliados -->
+            <div class="slide-item" data-index="3">
+                <div class="slide-logos-grid">
+                    <div class="logo-cell"><img src="img/Chromagen logo.png" alt="Chromagen" onerror="this.src='img/produc.png'"></div>
+                    <div class="logo-cell"><img src="img/rinnai logo.png" alt="Rinnai" onerror="this.src='img/produc.png'"></div>
+                    <div class="logo-cell"><img src="img/LOGO felicity.png" alt="Felicitysolar" onerror="this.src='img/produc.png'"></div>
+                    <div class="logo-cell"><img src="img/longi logo.png" alt="LONGi Solar" onerror="this.src='img/produc.png'"></div>
+                </div>
+            </div>
+
+            <!-- Botones de navegación integrados a los lados del slider -->
+            <button class="hero-nav-btn prev" id="heroPrevBtn" title="Anterior" aria-label="Anterior">&#10094;</button>
+            <button class="hero-nav-btn next" id="heroNextBtn" title="Siguiente" aria-label="Siguiente">&#10095;</button>
+        </div>
+
+        <!-- Títulos y subtítulos flotantes del Slider -->
+        <div class="slide-caption" id="heroCaptionArea">
+            <div class="caption-inner">
+                <h2 id="heroCaptionTitle">El Primer Edificio Verde de Nicaragua</h2>
+                <p id="heroCaptionDesc">Certificado en Eficiencia Energética y Sostenibilidad.</p>
+            </div>
+        </div>
+
+        <!-- Indicadores (Puntos) del Slider -->
+        <div class="slider-dots" id="heroDots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+        </div>
+
+        <!-- Cuadrícula de Proyectos en Parejas (2x2) en la página de Inicio -->
+        <div class="home-projects-wrapper">
+            <div class="section-divider-header">
+                <h3>Proyectos Destacados en Nicaragua</h3>
+                <p>Haz clic en cualquier imagen para ampliarla o explora los detalles técnicos de cada instalación.</p>
+            </div>
+
+            <div class="home-projects-grid">
+                
+                <!-- Proyecto 1: UAM -->
+                <article class="glass-project-card">
+                    <div class="project-img-box lightbox-trigger" data-title="Universidad Americana (UAM)" data-caption="Sistema fotovoltaico de alta eficiencia interconectado en el campus UAM.">
+                        <img src="img/uam.jpg" alt="Universidad Americana (UAM)" onerror="this.src='img/fondo.jpg'">
+                        <span class="project-badge">Energía Solar</span>
+                        <span class="zoom-hint-badge">&#128269; Ampliar</span>
+                    </div>
+                    <div class="project-card-body">
+                        <h4>Universidad Americana (UAM)</h4>
+                        <p>Sistema fotovoltaico de alta eficiencia.</p>
+                        <button class="btn-project-detail" data-project="proj1">Ver Detalles del Proyecto &rarr;</button>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2: Hospital Bautista -->
+                <article class="glass-project-card">
+                    <div class="project-img-box lightbox-trigger" data-title="Hospital Bautista de Managua" data-caption="El Hospital Bautista de Managua cuenta con más de 1,200 paneles solares en su techado.">
+                        <img src="img/bautista.png" alt="Hospital Bautista de Managua" onerror="this.src='img/fondo.jpg'">
+                        <span class="project-badge">Energía Solar</span>
+                        <span class="zoom-hint-badge">&#128269; Ampliar</span>
+                    </div>
+                    <div class="project-card-body">
+                        <h4>Hospital Bautista de Managua</h4>
+                        <p>El Hospital Bautista de Managua tiene el techo solar más grande y moderno de la tierra de lagos y volcanes.</p>
+                        <button class="btn-project-detail" data-project="proj2">Ver Detalles del Proyecto &rarr;</button>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3: Sistema Domiciliar -->
+                <article class="glass-project-card">
+                    <div class="project-img-box lightbox-trigger" data-title="Sistema Solar Domiciliar" data-caption="Instalación solar híbrida con respaldo de baterías en Bello Horizonte, Managua.">
+                        <img src="img/domiciliar BH.png" alt="Sistema Solar Domiciliar" onerror="this.src='img/fondo.jpg'">
+                        <span class="project-badge">Energía Solar</span>
+                        <span class="zoom-hint-badge">&#128269; Ampliar</span>
+                    </div>
+                    <div class="project-card-body">
+                        <h4>Sistema Solar Domiciliar</h4>
+                        <p>Bello Horizonte Managua.</p>
+                        <button class="btn-project-detail" data-project="proj3">Ver Detalles del Proyecto &rarr;</button>
+                    </div>
+                </article>
+
+                <!-- Proyecto 4: Lavandería -->
+                <article class="glass-project-card">
+                    <div class="project-img-box lightbox-trigger" data-title="Planta de Lavado y Secado Hospitalario" data-caption="Equipamiento industrial de montaje suave y secado rápido de bajo consumo energético.">
+                        <img src="img/lavadora 2.png" alt="Planta de Lavado y Secado Hospitalario" onerror="this.src='img/fondo.jpg'">
+                        <span class="project-badge">Lavandería Industrial</span>
+                        <span class="zoom-hint-badge">&#128269; Ampliar</span>
+                    </div>
+                    <div class="project-card-body">
+                        <h4>Planta de Lavado y Secado Hospitalario</h4>
+                        <p>Equipamiento industrial de montaje suave y secado rápido optimizado para bajo consumo energético.</p>
+                        <button class="btn-project-detail" data-project="proj4">Ver Detalles del Proyecto &rarr;</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==========================================
+       CONTENEDOR DE PRODUCTOS Y SECCIONES TÉCNICAS
+       ========================================== -->
+    <main class="products-section" id="productos">
+
+        <!-- Catálogo Principal de Categorías -->
+        <div id="catalogGrid" class="catalog-grid view-panel is-hidden">
+            <div class="product-item-card" id="btnSelectEnergiaSolar" role="button" tabindex="0">
+                <div class="card-thumb"><img src="img/sol logo.png" alt="Energía Solar" class="card-img"></div>
+                <h3>Energía Solar</h3>
+                <p>Soluciones fotovoltaicas y paneles de alta eficiencia para generación limpia.</p>
+                <span class="btn-select">EXPLORAR MARCAS &rarr;</span>
+            </div>
+
+            <div class="product-item-card" id="btnSelectCalentadores" role="button" tabindex="0">
+                <div class="card-thumb"><img src="img/calentador-de-agua.png" alt="Calentadores" class="card-img"></div>
+                <h3>Calentadores de Agua</h3>
+                <p>Equipos de alta eficiencia a gas, eléctricos y solares de las mejores marcas.</p>
+                <span class="btn-select">VER MARCAS &rarr;</span>
+            </div>
+
+            <div class="product-item-card" id="btnSelectLavanderia" role="button" tabindex="0">
+                <div class="card-thumb"><img src="img/lavadora logo.png" alt="Lavandería" class="card-img"></div>
+                <h3>Lavandería Industrial</h3>
+                <p>Soluciones de alto rendimiento para lavado, secado y dosificación comercial.</p>
+                <span class="btn-select">EXPLORAR LAVANDERÍA &rarr;</span>
+            </div>
+        </div>
+
+        <!-- Marcas de Energía Solar -->
+        <div id="solarBrandsGrid" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToMainCatalogFromSolar">&larr; Volver al Catálogo Principal</button>
+            <h3 class="subsection-title">Marcas en Energía Solar</h3>
+            
+            <div class="brands-grid">
+                <div class="brand-card" id="btnBrandLongi" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/longi logo.png" alt="LONGi" class="card-img"></div>
+                    <h4>LONGi Solar</h4>
+                    <p>Módulos fotovoltaicos de máxima eficiencia y conversión solar.</p>
+                    <span class="btn-select">EXPLORAR LONGI &rarr;</span>
+                </div>
+
+                <div class="brand-card" id="btnBrandFelicity" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/LOGO felicity.png" alt="Felicitysolar" class="card-img"></div>
+                    <h4>Felicitysolar</h4>
+                    <p>Soluciones integrales en inversores y baterías de litio.</p>
+                    <span class="btn-select">EXPLORAR FELICITYSOLAR &rarr;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle de Panel LONGi -->
+        <div id="longiDetails" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToSolarBrandsFromLongi">&larr; Volver a Marcas de Energía Solar</button>
+            <h2 class="detail-main-title">Panel Solar LR7-72HVH-645M</h2>
+            
+            <section class="distinguish-section">
+                <div class="distinguish-header">
+                    <h3>¿Qué Lo Distingue?</h3>
+                    <p>Ventajas tecnológicas y características clave de este módulo fotovoltaico.</p>
+                </div>
+                <div class="distinguish-grid">
+                    <div class="distinguish-card highlight-cuman">
+                        <h4>Alta Potencia de 645W</h4>
+                        <p>Maximiza la conversión energética capturando mayor radiación solar de manera eficiente.</p>
+                    </div>
+                    <div class="distinguish-card">
+                        <h4>Tecnología Avanzada</h4>
+                        <p>Diseñado para reducir pérdidas por sombras y mejorar el rendimiento con altas temperaturas.</p>
+                    </div>
+                    <div class="distinguish-card">
+                        <h4>Durabilidad Certificada</h4>
+                        <p>Resistencia estructural superior ante cargas de viento y condiciones ambientales exigentes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="specs-section brand-cuman-theme">
+                <h3 class="specs-title">Especificaciones Técnicas</h3>
+                <p class="specs-subtitle">Parámetros detallados del panel LONGi</p>
+                
+                <div class="specs-container">
+                    <div class="gallery-wrapper">
+                        <div class="main-slider-box" style="height: 300px;">
+                            <img src="img/panel.png" alt="Panel Solar LONGi" class="slider-main-img">
+                        </div>
+                    </div>
+
+                    <div class="tech-table-wrapper">
+                        <table class="tech-table cuman-table">
+                            <thead><tr><th>Característica</th><th>Valor / Detalle</th></tr></thead>
+                            <tbody>
+                                <tr><td>Dimensiones</td><td>2382 x 1134 mm</td></tr>
+                                <tr><td>Peso</td><td>28.5 kg</td></tr>
+                                <tr><td>Eficiencia del Módulo</td><td>23,88 %</td></tr>
+                                <tr><td>Potencia Nominal</td><td>645 W</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pdf-action-area">
+                    <a href="pdf/data_sheet_LR7-72HVH-645M.pdf" target="_blank" class="btn-pdf-cuman">📄 Descargar Ficha Técnica (PDF)</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Selección de Productos Felicitysolar -->
+        <div id="felicitySection" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToSolarBrandsFromFelicity">&larr; Volver a Marcas de Energía Solar</button>
+            <div class="brand-description-box">
+                <h4>Felicitysolar</h4>
+                <p class="brand-description-text">Seleccione un equipo para ver sus especificaciones, características y ficha técnica.</p>
+            </div>
+            <div class="felicity-preview-grid catalog-grid">
+                <div class="product-item-card" id="btnFelicityProd1" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/IVGM312KLP3G2_2.png" alt="Inversor 1" class="card-img"></div>
+                    <h4>Inversor Híbrido IVGM3~12kW-P3G2</h4>
+                    <span class="btn-select">VER DETALLES &rarr;</span>
+                </div>
+                <div class="product-item-card" id="btnFelicityProd2" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/IVGM8~25kW-P3G3.png" alt="Inversor 2" class="card-img"></div>
+                    <h4>Inversor Híbrido IVGM8~25kW-P3G3</h4>
+                    <span class="btn-select">VER DETALLES &rarr;</span>
+                </div>
+                <div class="product-item-card" id="btnFelicityProd3" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/bateria 1 FLA48200-1.png" alt="Batería 1" class="card-img"></div>
+                    <h4>Batería de Litio FLA 48171-EU</h4>
+                    <span class="btn-select">VER DETALLES &rarr;</span>
+                </div>
+                <div class="product-item-card" id="btnFelicityProd4" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/bateria 2 FLA48314-EU.82.png" alt="Batería 2" class="card-img"></div>
+                    <h4>Batería de Litio FLA 48314-EU</h4>
+                    <span class="btn-select">VER DETALLES &rarr;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle Dinámico de Productos Felicitysolar -->
+        <div id="felicityDetailView" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToFelicityGrid">&larr; Volver a Productos Felicitysolar</button>
+            <h2 id="felicityDetailTitle" class="detail-main-title">Nombre del Producto</h2>
+            <section class="distinguish-section">
+                <div class="distinguish-header">
+                    <h3>¿Qué Lo Distingue?</h3>
+                    <p>Ventajas tecnológicas y características clave de este producto.</p>
+                </div>
+                <div class="distinguish-grid" id="felicityDistinguishGrid"></div>
+            </section>
+            <section class="specs-section brand-cuman-theme">
+                <h3 class="specs-title">Especificaciones Técnicas</h3>
+                <p class="specs-subtitle" id="felicitySpecsSubtitle">Parámetros detallados del equipo</p>
+                <div class="specs-container">
+                    <div class="gallery-wrapper" id="galleryContainer">
+                        <div class="main-slider-box">
+                            <button class="slider-btn prev-btn" id="btnPrevImg" title="Anterior">&#10094;</button>
+                            <img id="felicityMainImage" src="" alt="Imagen del Producto" class="slider-main-img">
+                            <button class="slider-btn next-btn" id="btnNextImg" title="Siguiente">&#10095;</button>
+                        </div>
+                        <div class="thumbnails-grid" id="felicityThumbnails"></div>
+                    </div>
+                    <div class="tech-table-wrapper">
+                        <table class="tech-table cuman-table">
+                            <thead><tr><th>Característica</th><th>Valor / Detalle</th></tr></thead>
+                            <tbody id="felicityTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="pdf-action-area">
+                    <a id="felicityPdfBtn" href="#" target="_blank" class="btn-pdf-cuman">📄 Descargar Ficha Técnica Completa (PDF)</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Marcas de Calentadores -->
+        <div id="brandsGrid" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToMainCatalog">&larr; Volver al Catálogo Principal</button>
+            <h3 class="subsection-title">Marcas Disponibles de Calentadores</h3>
+            <div class="brands-grid">
+                <div class="brand-card" id="btnBrandRinnai" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/rinnai logo.png" alt="Rinnai" class="card-img"></div>
+                    <h4>Rinnai</h4>
+                    <p>Tecnología japonesa en calentadores a gas de paso continuo.</p>
+                    <span class="btn-select">EXPLORAR RINNAI &rarr;</span>
+                </div>
+                <div class="brand-card" id="btnBrandNiagaraTitan" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/logo titan.png" alt="TITAN" class="card-img"></div>
+                    <h4>Niagara TITAN</h4>
+                    <p>Calentadores eléctricos instantáneos de alta resistencia y duración.</p>
+                    <span class="btn-select">EXPLORAR TITAN &rarr;</span>
+                </div>
+                <div class="brand-card" id="btnBrandChromagen" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/Chromagen logo.png" alt="CHROMAGEN" class="card-img"></div>
+                    <h4>CHROMAGEN</h4>
+                    <p>Sistemas solares térmicos en modalidades de Termosifón y Forzados.</p>
+                    <span class="btn-select">EXPLORAR CHROMAGEN &rarr;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Rinnai -->
+        <div id="rinnaiSection" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToBrandsFromRinnai">&larr; Volver a Marcas</button>
+            <div class="brand-description-box">
+                <h4>Rinnai - Calentadores a Gas de Paso</h4>
+                <p class="brand-description-text">Selecciona la categoría según el tipo de instalación requerida.</p>
+            </div>
+            <div id="rinnaiTypeSelector" class="type-selector-grid subview-panel is-hidden">
+                <div class="type-card" id="btnRinnaiExternos" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/rinnai exteriror.png" alt="Externos" class="card-img"></div>
+                    <h4>Modelos Externos</h4>
+                    <p>Diseñados para intemperie sin necesidad de ducto de evacuación.</p>
+                    <span class="btn-select">VER EXTERNOS &rarr;</span>
+                </div>
+                <div class="type-card" id="btnRinnaiInternos" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/rinnai interiror.png" alt="Internos" class="card-img"></div>
+                    <h4>Modelos Internos</h4>
+                    <p>Diseñados para instalación bajo techo con tiro forzado.</p>
+                    <span class="btn-select">VER INTERNOS &rarr;</span>
+                </div>
+            </div>
+            <div id="rinnaiExternosList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToRinnaiTypesExt">&larr; Volver a Tipos de Rinnai</button>
+                <h4 class="category-subtitle">Modelos Rinnai para Exterior</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/calentador V53e.png" alt="V53e" class="card-img"></div>
+                        <h4>Modelo V53e</h4>
+                        <p class="model-desc">Calentador de paso a gas para exterior de 5.3 GPM.</p>
+                        <a href="pdf/rinnai V53i,V53e.pdf" target="_blank" class="btn-pdf">📄 Descargar Ficha (PDF)</a>
+                    </div>
+                </div>
+            </div>
+            <div id="rinnaiInternosList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToRinnaiTypesInt">&larr; Volver a Tipos de Rinnai</button>
+                <h4 class="category-subtitle">Modelos Rinnai para Interior</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/calentador V65i.png" alt="V65i" class="card-img"></div>
+                        <h4>Modelo V65i</h4>
+                        <p class="model-desc">Calentador de paso a gas para interior con tiro forzado.</p>
+                        <a href="pdf/rinnai  V65i.pdf" target="_blank" class="btn-pdf">📄 Descargar Ficha (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Niagara TITAN -->
+        <div id="titanSection" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToBrandsFromTitan">&larr; Volver a Marcas</button>
+            <div class="brand-description-box">
+                <h4>Niagara TITAN TECHNOLOGY - Calentadores Eléctricos</h4>
+                <p class="brand-description-text">Agua caliente ilimitada al instante de bajo consumo en espera.</p>
+            </div>
+            <div class="models-grid">
+                <div class="model-card">
+                    <div class="card-thumb"><img src="img/TITAN L85,N 120.png" alt="Titan N-120" class="card-img"></div>
+                    <h4>TITAN N-120</h4>
+                    <p class="model-desc">Calentador instantáneo electrónico para residencias y comercios.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Chromagen -->
+        <div id="chromagenSection" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToBrandsFromChromagen">&larr; Volver a Marcas</button>
+            <div class="brand-description-box">
+                <h4>CHROMAGEN - Sistemas Térmicos Solares</h4>
+            </div>
+            <div id="chromagenTypeSelector" class="type-selector-grid subview-panel is-hidden">
+                <div class="type-card" id="btnChromagenTermosifon" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/TERMOSIFON.png" alt="Termosifón" class="card-img"></div>
+                    <h4>Termosifón</h4>
+                    <p>Sistemas solares compactos por circulación natural.</p>
+                    <span class="btn-select">VER TERMOSIFÓN &rarr;</span>
+                </div>
+                <div class="type-card" id="btnChromagenForzados" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/SISTEMAS  FORZADOS.png" alt="Forzados" class="card-img"></div>
+                    <h4>Sistemas Forzados</h4>
+                    <p>Circulación forzada mediante bomba y control inteligente.</p>
+                    <span class="btn-select">VER FORZADOS &rarr;</span>
+                </div>
+            </div>
+            <div id="chromagenTermosifonList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToChromagenTypesTerm">&larr; Volver a Opciones Chromagen</button>
+                <h4 class="category-subtitle">Sistemas Solar Termosifón</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/TERMOSIFON.png" alt="Termosifón" class="card-img"></div>
+                        <h4>Termosifón Compacto 150L / 300L</h4>
+                        <p class="model-desc">Basado en la circulación natural del agua.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="chromagenForzadosList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToChromagenTypesForz">&larr; Volver a Opciones Chromagen</button>
+                <h4 class="category-subtitle">Sistemas Solares Forzados</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/SISTEMAS  FORZADOS.png" alt="Forzado" class="card-img"></div>
+                        <h4>Sistema Forzado Gran Capacidad</h4>
+                        <p class="model-desc">Circulación forzada para transferir energía al acumulador.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Lavandería Industrial -->
+        <div id="lavanderiaSection" class="view-panel is-hidden">
+            <button class="btn-back" id="btnBackToMainFromLavanderia">&larr; Volver al Catálogo Principal</button>
+            <div class="brand-description-box">
+                <h4>Equipos de Lavandería Industrial</h4>
+            </div>
+            <div id="lavanderiaTypeSelector" class="brands-grid subview-panel is-hidden">
+                <div class="brand-card" id="btnLavanderiaLavadoras" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/lavadoras logo.png" alt="Lavadoras" class="card-img"></div>
+                    <h4>Lavadoras Industriales</h4>
+                    <span class="btn-select">VER MODELOS &rarr;</span>
+                </div>
+                <div class="brand-card" id="btnLavanderiaSecadoras" role="button" tabindex="0">
+                    <div class="card-thumb"><img src="img/secadoras logo.png" alt="Secadoras" class="card-img"></div>
+                    <h4>Secadoras Industriales</h4>
+                    <span class="btn-select">VER MODELOS &rarr;</span>
+                </div>
+            </div>
+            <div id="lavadorasList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToLavanderiaFromLavadoras">&larr; Volver a Lavandería</button>
+                <h4 class="category-subtitle">Lavadoras Industriales</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/lavadora 1.png" alt="LG" class="card-img"></div>
+                        <h4>Lavadora Comercial LG</h4>
+                        <p class="model-desc">Capacidad de 22.5 LBS.</p>
+                    </div>
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/lavadora 2.png" alt="Serie E" class="card-img"></div>
+                        <h4>Lavadora de Montaje Suave Serie E</h4>
+                        <p class="model-desc">Capacidad de 20 a 255 LBS.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="secadorasList" class="subview-panel is-hidden">
+                <button class="btn-back" id="btnBackToLavanderiaFromSecadoras">&larr; Volver a Lavandería</button>
+                <h4 class="category-subtitle">Secadoras Industriales</h4>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="card-thumb"><img src="img/secadora 5.png" alt="Pro" class="card-img"></div>
+                        <h4>Secadora Pro-Serie II</h4>
+                        <p class="model-desc">Capacidad de 20 a 205 lbs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           ACERCA DE CUMAN
+           ========================================== -->
+        <div id="aboutSection" class="view-panel is-hidden">
+            <div class="glass-about-banner">
+                <h3>Acerca de Cuman Energy</h3>
+                <p>Somos líderes en brindar soluciones energéticas sostenibles, respaldo industrial y eficiencia hídrica para proyectos residenciales, comerciales e industriales en toda Nicaragua. Toca cualquier fotografía para verla en pantalla completa.</p>
+                <button class="btn-back-inline" id="btnBackToHomeFromAbout" style="margin-top: 15px;">&larr; Volver a Inicio</button>
+            </div>
+            <div id="aboutProjectsContainer" class="about-individual-list"></div>
+        </div>
+
+        <div id="contactSection" class="view-panel is-hidden">
+            <div class="brand-description-box">
+                <h4>Contáctanos</h4>
+                <p class="brand-description-text">Asesoría técnica y cotizaciones personalizadas.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+       MODAL LIGHTBOX
+       ========================================== -->
+    <div id="projectLightboxModal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Cerrar" aria-label="Cerrar">&times;</button>
+            <button class="lightbox-nav prev" id="lightboxPrevBtn" title="Anterior">&#10094;</button>
+            <div class="lightbox-img-wrapper">
+                <img id="lightboxImage" src="" alt="Vista ampliada del proyecto">
+            </div>
+            <button class="lightbox-nav next" id="lightboxNextBtn" title="Siguiente">&#10095;</button>
+            <div class="lightbox-caption-bar">
+                <h4 id="lightboxTitle">Título del Proyecto</h4>
+                <p id="lightboxCaption">Descripción de la fotografía.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>
