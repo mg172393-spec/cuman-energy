@@ -15,7 +15,70 @@
         <div class="header-container">
             <div class="brand-container">
                 <div class="logo-area">
-                    <img src="img/brand/logo.png" alt="Cuman Energy Logo" class="logo-img" onerror="this.style.display='none'">
+                    <svg class="cuman-logo-svg" viewBox="0 0 96 96" width="72" height="72" role="img" aria-label="Isotipo Cuman Energy">
+                        <defs>
+                            <linearGradient id="cumanLimeGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+                                <stop offset="0%" stop-color="#b8ff2c" />
+                                <stop offset="55%" stop-color="#84e615" />
+                                <stop offset="100%" stop-color="#22c55e" />
+                            </linearGradient>
+                            <linearGradient id="cumanBlueGrad" x1="0%" y1="100%" x2="100%" y2="20%">
+                                <stop offset="0%" stop-color="#0284c7" />
+                                <stop offset="100%" stop-color="#00d2ff" />
+                            </linearGradient>
+                            <filter id="cumanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Arco principal tipo "C" en verde lima -->
+                        <path
+                            class="cuman-ring-lime"
+                            d="M 74 22 A 34 34 0 1 0 54 81"
+                            fill="none"
+                            stroke="url(#cumanLimeGrad)"
+                            stroke-width="11"
+                            stroke-linecap="butt"
+                            filter="url(#cumanGlow)"
+                        />
+
+                        <!-- Segmento inferior azul/cian -->
+                        <path
+                            class="cuman-ring-blue"
+                            d="M 59 80 A 34 34 0 0 0 80 62"
+                            fill="none"
+                            stroke="url(#cumanBlueGrad)"
+                            stroke-width="11"
+                            stroke-linecap="butt"
+                        />
+
+                        <!-- Barra central superior (amarillo) -->
+                        <rect
+                            class="cuman-bar-top"
+                            x="31"
+                            y="37"
+                            width="28"
+                            height="7.5"
+                            rx="3.75"
+                            fill="#facc15"
+                        />
+
+                        <!-- Barra central inferior (verde) -->
+                        <rect
+                            class="cuman-bar-bottom"
+                            x="31"
+                            y="50.5"
+                            width="28"
+                            height="7.5"
+                            rx="3.75"
+                            fill="#16a34a"
+                        />
+                    </svg>
+
                     <span class="fluid-text">
                         <span class="text-white-fluid">CUMAN</span>
                         <span class="text-green-fluid">ENERGY</span>
@@ -658,112 +721,4 @@
                     <div class="model-card">
                         <div class="card-thumb"><img src="img/laundry/secadora_2.png" alt="Secadora Pro-Serie II" class="card-img"></div>
                         <h4>Secadora Pro-Serie II</h4>
-                        <p class="model-desc">Capacidad de 20 a 205 lbs.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4J-2. Sección Sistemas de Filtrado de Agua -->
-        <div id="filtradoSection" class="view-panel is-hidden">
-            <button class="btn-back" id="btnBackToMainFromFiltrado">&larr; Volver al Catálogo Principal</button>
-            <div class="brand-description-box">
-                <h4>Sistemas de Filtrado de Agua</h4>
-                <p class="brand-description-text">Soluciones de filtración y acondicionamiento para agua potable, protección de equipos y aplicaciones comerciales en Nicaragua.</p>
-            </div>
-            <div class="models-grid">
-                <div class="model-card">
-                    <div class="card-thumb"><img src="img/brand/productos.png" alt="Filtración Residencial" class="card-img"></div>
-                    <h4>Filtración Domiciliar Multietapa</h4>
-                    <p class="model-desc">Retención de sedimentos, cloro y olores para mayor calidad de agua en el hogar.</p>
-                </div>
-                <div class="model-card">
-                    <div class="card-thumb"><img src="img/brand/acerca-de_cuman.png" alt="Protección Térmica y Comercial" class="card-img"></div>
-                    <h4>Sistemas Comerciales y de Protección</h4>
-                    <p class="model-desc">Diseñados para hoteles, clínicas y plantas que requieren caudal constante y menor sarro.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4K. Sección: Acerca de Cuman -->
-        <div id="aboutSection" class="view-panel is-hidden">
-            <div class="glass-about-banner">
-                <h3>Acerca de Cuman Energy</h3>
-                <p>Somos líderes en brindar soluciones energéticas sostenibles, respaldo industrial y eficiencia hídrica para proyectos residenciales, comerciales e industriales en toda Nicaragua. Toca cualquier fotografía para verla en pantalla completa.</p>
-                <button class="btn-back" id="btnBackToHomeFromAbout" style="margin-top: 15px;">&larr; Volver a Inicio</button>
-            </div>
-            <div id="aboutProjectsContainer" class="about-individual-list"></div>
-        </div>
-
-        <!-- 4L. Sección: Contacto -->
-        <div id="contactSection" class="view-panel is-hidden">
-            <div class="brand-description-box">
-                <h4>Contáctanos</h4>
-                <p class="brand-description-text">Asesoría técnica, visitas de levantamiento y cotizaciones personalizadas en toda Nicaragua.</p>
-            </div>
-
-            <div class="contact-layout-grid">
-                <div class="contact-info-panel">
-                    <div class="contact-info-card">
-                        <h5>Cobertura y Atención</h5>
-                        <p>Managua y departamentos de Nicaragua para proyectos residenciales, comerciales e industriales.</p>
-                    </div>
-                    <div class="contact-info-card">
-                        <h5>Líneas de Soluciones</h5>
-                        <p>Energía Solar (LONGi / Felicitysolar), Calentadores de Agua (Rinnai / Titan / Chromagen), Sistemas de Filtrado de Agua y Lavandería Industrial.</p>
-                    </div>
-                </div>
-
-                <form id="contactQuoteForm" class="contact-form-panel" novalidate>
-                    <h5>Solicitar Asesoría o Cotización</h5>
-                    <div class="form-row">
-                        <label for="contactName">Nombre completo</label>
-                        <input type="text" id="contactName" name="name" placeholder="Tu nombre o empresa" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="contactPhone">Teléfono / WhatsApp</label>
-                        <input type="tel" id="contactPhone" name="phone" placeholder="+505 0000-0000" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="contactCategory">Categoría de interés</label>
-                        <select id="contactCategory" name="category">
-                            <option value="Energía Solar">Energía Solar (Paneles, Inversores, Baterías)</option>
-                            <option value="Calentadores de Agua">Calentadores de Agua</option>
-                            <option value="Sistemas de Filtrado de Agua">Sistemas de Filtrado de Agua</option>
-                            <option value="Lavandería Industrial">Lavandería Industrial</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <label for="contactMessage">Detalles del proyecto</label>
-                        <textarea id="contactMessage" name="message" rows="4" placeholder="Cuéntanos ubicación, consumo o tipo de instalación que necesitas..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-select">ENVIAR SOLICITUD &rarr;</button>
-                    <p id="contactFormStatus" class="form-status-msg" aria-live="polite"></p>
-                </form>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- ========================================================================= -->
-    <!-- 5. MODAL LIGHTBOX                                                         -->
-    <!-- ========================================================================= -->
-    <div id="projectLightboxModal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-        <div class="lightbox-content">
-            <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Cerrar" aria-label="Cerrar visor">&times;</button>
-            <button class="lightbox-nav prev" id="lightboxPrevBtn" title="Anterior" aria-label="Imagen anterior">&#10094;</button>
-            <div class="lightbox-img-wrapper">
-                <img id="lightboxImage" src="" alt="Vista ampliada del proyecto">
-            </div>
-            <button class="lightbox-nav next" id="lightboxNextBtn" title="Siguiente" aria-label="Siguiente imagen">&#10095;</button>
-            <div class="lightbox-caption-bar">
-                <h4 id="lightboxTitle">Título del Proyecto</h4>
-                <p id="lightboxCaption">Descripción de la fotografía.</p>
-            </div>
-        </div>
-    </div>
-
-    <script src="js/script.js"></script>
-</body>
-</html>
+                        <p class="model-desc">Capacidad de 20 a 2
