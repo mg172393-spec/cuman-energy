@@ -1,13 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // =========================================================================
+    // 1. GESTIÓN DE FONDOS DE PANTALLA POR SECCIÓN (CARPETA img/brand/)
+    // =========================================================================
     const FONDOS = {
-        inicio: 'img/fondo.jpg',
-        productos: 'img/fondo de trancicion 2g.png',
-        acerca: 'img/fondo  de trancicion1.png',
-        contacto: 'img/fondo contacto 2.jpg',
-        solar: 'img/fondo-solar.jpg',
-        calentadores: 'img/fondo-calentadores.jpg',
-        lavanderia: 'img/fondo-lavanderia.jpg'
+        inicio: 'img/brand/inicio.jpg',
+        productos: 'img/brand/acerca-de_cuman.png',
+        acerca: 'img/brand/productos.png',
+        contacto: 'img/brand/contacto.jpg',
+        solar: 'img/brand/acerca-de_cuman.png',
+        calentadores: 'img/brand/acerca-de_cuman.png',
+        lavanderia: 'img/brand/acerca-de_cuman.png',
+        filtrado: 'img/brand/acerca-de_cuman.png'
     };
 
     function changeBackground(bgUrl) {
@@ -19,7 +23,19 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // Lightbox
+    function setActiveNav(navId) {
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.classList.toggle('is-active', link.id === navId);
+        });
+    }
+
+    function scrollToTopSmooth() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 2. MODAL LIGHTBOX (VISOR DE FOTOGRAFÍAS AMPLIADAS)
+    // =========================================================================
     let lightboxItems = [];
     let currentLightboxIndex = 0;
 
@@ -59,19 +75,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lightboxNextBtn) lightboxNextBtn.style.display = showNav ? 'flex' : 'none';
     }
 
+    function stepLightbox(delta) {
+        if (!lightboxItems.length) return;
+        currentLightboxIndex = (currentLightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+        updateLightboxView();
+    }
+
     if (lightboxPrevBtn) {
         lightboxPrevBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            currentLightboxIndex = (currentLightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-            updateLightboxView();
+            stepLightbox(-1);
         });
     }
 
     if (lightboxNextBtn) {
         lightboxNextBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            currentLightboxIndex = (currentLightboxIndex + 1) % lightboxItems.length;
-            updateLightboxView();
+            stepLightbox(1);
         });
     }
 
@@ -79,39 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
 
     document.addEventListener('keydown', (e) => {
-        if (lightboxModal && !lightboxModal.classList.contains('is-hidden')) {
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight' && lightboxItems.length > 1) {
-                currentLightboxIndex = (currentLightboxIndex + 1) % lightboxItems.length;
-                updateLightboxView();
-            }
-            if (e.key === 'ArrowLeft' && lightboxItems.length > 1) {
-                currentLightboxIndex = (currentLightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-                updateLightboxView();
-            }
-        }
+        if (!lightboxModal || lightboxModal.classList.contains('is-hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    function initHomeLightboxTriggers() {
-        const homeTriggers = document.querySelectorAll('.home-projects-grid .lightbox-trigger');
-        const homeGalleryItems = [];
-
-        homeTriggers.forEach((trigger, idx) => {
-            const imgEl = trigger.querySelector('img');
-            const title = trigger.getAttribute('data-title') || '';
-            const caption = trigger.getAttribute('data-caption') || '';
-            const src = imgEl ? imgEl.getAttribute('src') : 'img/fondo.jpg';
-
-            homeGalleryItems.push({ src, title, caption });
-
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openLightbox(homeGalleryItems, idx);
-            });
-        });
-    }
-
-    // Hero Slider
+    // =========================================================================
+    // 3. SLIDER PANORÁMICO SUPERIOR DE INICIO
+    // =========================================================================
     let startHeroAutoPlayFunc = null;
     let stopHeroAutoPlayFunc = null;
 
@@ -120,8 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const heroDotsContainer = document.getElementById('heroDots');
         const heroPrevBtn = document.getElementById('heroPrevBtn');
         const heroNextBtn = document.getElementById('heroNextBtn');
-        const heroSliderSection = document.getElementById('heroSliderSection');
-        
+        const sliderWrapper = document.getElementById('sliderWrapperContainer');
+
         if (!heroSlides.length) return;
 
         let currentHeroSlide = 0;
@@ -154,43 +150,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const titleEl = document.getElementById('heroCaptionTitle');
             const descEl = document.getElementById('heroCaptionDesc');
 
-            heroSlides.forEach((slide, idx) => {
-                slide.classList.toggle('active', idx === index);
-            });
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === index);
-            });
+            heroSlides.forEach((slide, idx) => slide.classList.toggle('active', idx === index));
+            dots.forEach((dot, idx) => dot.classList.toggle('active', idx === index));
 
             if (heroTexts[index] && titleEl && descEl) {
                 titleEl.textContent = heroTexts[index].title;
                 descEl.textContent = heroTexts[index].desc;
             }
-
             currentHeroSlide = index;
         }
 
-        function nextHeroSlide() {
-            let nextIndex = (currentHeroSlide + 1) % heroSlides.length;
-            showHeroSlide(nextIndex);
-        }
-
-        function prevHeroSlide() {
-            let prevIndex = (currentHeroSlide - 1 + heroSlides.length) % heroSlides.length;
-            showHeroSlide(prevIndex);
-        }
+        function nextHeroSlide() { showHeroSlide((currentHeroSlide + 1) % heroSlides.length); }
+        function prevHeroSlide() { showHeroSlide((currentHeroSlide - 1 + heroSlides.length) % heroSlides.length); }
 
         function startHeroAutoPlay() {
             stopHeroAutoPlay();
-            if (heroSlides.length > 1) {
-                heroAutoInterval = setInterval(nextHeroSlide, HERO_AUTOPLAY_DELAY);
-            }
+            if (heroSlides.length > 1) heroAutoInterval = setInterval(nextHeroSlide, HERO_AUTOPLAY_DELAY);
         }
 
         function stopHeroAutoPlay() {
-            if (heroAutoInterval) {
-                clearInterval(heroAutoInterval);
-                heroAutoInterval = null;
-            }
+            if (heroAutoInterval) { clearInterval(heroAutoInterval); heroAutoInterval = null; }
         }
 
         startHeroAutoPlayFunc = startHeroAutoPlay;
@@ -199,9 +178,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (heroNextBtn) heroNextBtn.onclick = () => { nextHeroSlide(); startHeroAutoPlay(); };
         if (heroPrevBtn) heroPrevBtn.onclick = () => { prevHeroSlide(); startHeroAutoPlay(); };
 
-        if (heroSliderSection) {
-            heroSliderSection.onmouseenter = stopHeroAutoPlay;
-            heroSliderSection.onmouseleave = startHeroAutoPlay;
+        if (sliderWrapper) {
+            sliderWrapper.onmouseenter = stopHeroAutoPlay;
+            sliderWrapper.onmouseleave = startHeroAutoPlay;
         }
 
         showHeroSlide(0);
@@ -211,15 +190,65 @@ document.addEventListener('DOMContentLoaded', () => {
     function startHeroAutoPlay() { if (startHeroAutoPlayFunc) startHeroAutoPlayFunc(); }
     function stopHeroAutoPlay() { if (stopHeroAutoPlayFunc) stopHeroAutoPlayFunc(); }
 
-    // Base de Datos Felicity
+    // =========================================================================
+    // 4. ANIMACIÓN DE TARJETAS EXPANDIBLES POR CATEGORÍA EN INICIO
+    // =========================================================================
+    function initCategoryExpandingSliders() {
+        const stages = document.querySelectorAll('[data-cat-slider]');
+
+        stages.forEach(stage => {
+            const track = stage.querySelector('.expanding-cat-track');
+            const prevBtn = stage.querySelector('.cat-exp-arrow.prev');
+            const nextBtn = stage.querySelector('.cat-exp-arrow.next');
+            if (!track) return;
+
+            function moveNext() {
+                const cards = track.querySelectorAll('.cat-exp-card');
+                if (cards.length > 1) track.appendChild(cards[0]);
+            }
+
+            function movePrev() {
+                const cards = track.querySelectorAll('.cat-exp-card');
+                if (cards.length > 1) track.prepend(cards[cards.length - 1]);
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); moveNext(); });
+            if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); movePrev(); });
+
+            track.addEventListener('click', (e) => {
+                if (e.target.closest('.btn-ver-proyecto')) return;
+                const clickedCard = e.target.closest('.cat-exp-card');
+                if (!clickedCard) return;
+                const cards = Array.from(track.querySelectorAll('.cat-exp-card'));
+                const pos = cards.indexOf(clickedCard);
+                if (pos > 0) {
+                    for (let i = 0; i < pos; i++) moveNext();
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-ver-proyecto').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const projKey = btn.getAttribute('data-project');
+                openProjectInAbout(projKey);
+            });
+        });
+    }
+
+    // =========================================================================
+    // 5. BASES DE DATOS DE PRODUCTOS FELICITY
+    // =========================================================================
     const felicityData = {
         prod1: {
             title: "Inversor Híbrido IVGM3~12kW-P3G2",
             subtitle: "Especificaciones detalladas de IVGM3~12kW-P3G2",
-            pdf: "pdf/[CERTIFICATE OF CONFORMITY] IVGM12KLP3G2_IVGM10KLP3G2_IVGM8KLP3G2_IVGM6KLP3G2_IVGM5KLP3G2_IVGM4KLP3G2_IVGM3KLP3G2 62109-1 -2 CE-LVD Cert.pdf",
+            pdf: "pdf/Datasheet.pdf",
             images: [
-                "img/IVGM312KLP3G2_2.png", "img/inversor transicion 1.png", "img/inversor transicion1-2.png",
-                "img/inversor transicion1-3.png", "img/inversor transicion1-4.png", "img/inversor transicion1-5.png", "img/inversor transicion1-6.png"
+                "img/products/inversor_transicion1_2.png",
+                "img/products/inversor_transicion1_3.png",
+                "img/products/inversor_transicion1_4.png",
+                "img/products/inversor_transicion1_5.png"
             ],
             distinguish: [
                 { title: "Híbrido Trifásico + Onda Sinusoidal Pura", desc: "Inversor híbrido de 230/400V para autoconsumo, energía de respaldo e inyección a la red.", highlight: true },
@@ -237,53 +266,47 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "Inversor Híbrido IVGM8~25kW-P3G3",
             subtitle: "Especificaciones detalladas de IVGM8~25kW-P3G3",
             pdf: "pdf/Catálogo 2026.pdf",
-            images: ["img/inversor transicion 2.png", "img/inversor transicion 2-1.png", "img/inversor transicion 2-2.png"],
-            distinguish: [
-                { title: "Máxima Capacidad Trifásica", desc: "Ideal para grandes comercios e industrias de alta demanda.", highlight: true }
+            images: [
+                "img/products/IVGM8~25kW-P3G3.png",
+                "img/products/inversor_transicion2_1.png",
+                "img/products/inversor_transicion2_2.png",
+                "img/products/inversor_transicion2_3.png",
+                "img/products/inversor_transicion2_4.png",
+                "img/products/inversor_transicion2_6.png"
             ],
-            specs: [
-                { label: "Potencia Nominal", val: "8 kW a 25 kW" },
-                { label: "Rango MPPT", val: "200 ~ 850 V" }
-            ]
+            distinguish: [{ title: "Máxima Capacidad Trifásica", desc: "Ideal para grandes comercios e industrias de alta demanda.", highlight: true }],
+            specs: [{ label: "Potencia Nominal", val: "8 kW a 25 kW" }, { label: "Rango MPPT", val: "200 ~ 850 V" }]
         },
         prod3: {
             title: "Batería de Litio FLA 48171-EU",
             subtitle: "Especificaciones de Batería FLA 48171-EU",
             pdf: "pdf/Catálogo 2026.pdf",
-            images: ["img/bateria trancicion 1.png", "img/bateria trancicion 1-2.png"],
-            distinguish: [
-                { title: "Tecnología LiFePO4", desc: "Alta seguridad y más de 6000 ciclos de vida útil.", highlight: true }
-            ],
-            specs: [
-                { label: "Tensión Nominal", val: "48 V / 51.2 V" },
-                { label: "Capacidad", val: "171 Ah / 200 Ah" }
-            ]
+            images: ["img/products/bateria_trancicion_1.png", "img/products/inversor_transicion_12.png"],
+            distinguish: [{ title: "Tecnología LiFePO4", desc: "Alta seguridad y más de 6000 ciclos de vida útil.", highlight: true }],
+            specs: [{ label: "Tensión Nominal", val: "48 V / 51.2 V" }, { label: "Capacidad", val: "171 Ah / 200 Ah" }]
         },
         prod4: {
             title: "Batería de Litio FLA 48314-EU",
             subtitle: "Especificaciones de Batería FLA 48314-EU",
             pdf: "pdf/Catálogo 2026.pdf",
-            images: ["img/bateria trancicion 2.png", "img/bateria trancicion 2-1.png"],
-            distinguish: [
-                { title: "Alta Densidad Energética", desc: "Almacenamiento masivo compacto para respaldo extendido.", highlight: true }
-            ],
-            specs: [
-                { label: "Tensión Nominal", val: "48 V" },
-                { label: "Capacidad Nominal", val: "314 Ah" }
-            ]
+            images: ["img/products/bateria trancicion 2.png", "img/products/bateria trancicion 2-1.png"],
+            distinguish: [{ title: "Alta Densidad Energética", desc: "Almacenamiento masivo compacto para respaldo extendido.", highlight: true }],
+            specs: [{ label: "Tensión Nominal", val: "48 V" }, { label: "Capacidad Nominal", val: "314 Ah" }]
         }
     };
 
-    // Base de Datos de Proyectos
+    // =========================================================================
+    // 6. BASE DE DATOS DE PROYECTOS (SECCIÓN "ACERCA DE CUMAN")
+    // =========================================================================
     const projectsData = {
         proj1: {
-            category: "Energía Solar",
+            category: "Solar Industrial",
             title: "Universidad Americana (UAM) Una Universidad Verde en Nicaragua",
             summary: "Implementación integral de generación limpia interconectada a la red, logrando reducir significativamente la demanda energética convencional y las emisiones de CO2.",
             images: [
-                { src: "img/uam_1.png", caption: "437 paneles solares en el parqueo de los Edificios." },
-                { src: "img/uam_2.png", caption: "Placas fotovoltaicas alimentando los Edificios." },
-                { src: "img/uam_3.png", caption: "Ampliación progresiva y monitoreo energético." }
+                { src: "img/projects/uan-1.JPG", caption: "437 paneles solares en el parqueo de los Edificios." },
+                { src: "img/projects/uam-2.PNG", caption: "Placas fotovoltaicas alimentando los Edificios." },
+                { src: "img/projects/uam-3.PNG", caption: "Ampliación progresiva y monitoreo energético." }
             ],
             details: [
                 { heading: "Alcance Técnico del Proyecto", text: "Cubrir aproximadamente el 50% del consumo eléctrico del campus." },
@@ -291,24 +314,24 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         proj2: {
-            category: "Energía Solar",
+            category: "Solar Industrial",
             title: "Hospital Bautista de Managua",
             summary: "El Hospital Bautista de Managua tiene el techo solar más grande y moderno.",
             images: [
-                { src: "img/bautista_1.png", caption: "Más de 1.200 paneles solares en su techado." },
-                { src: "img/bautiasta_2.png", caption: "Ahorros significativos en energía y CO₂ emitido." }
+                { src: "img/projects/bautista1-2.JPG", caption: "Más de 1.200 paneles solares en su techado." },
+                { src: "img/projects/bautista1-3.JPG", caption: "Ahorros significativos en energía y CO₂ emitido." }
             ],
             details: [
                 { heading: "Generación Fotovoltaica", text: "Mejora la calidad de vida de pacientes y personal." }
             ]
         },
         proj3: {
-            category: "Energía Solar",
+            category: "Solar Residencial",
             title: "Sistema Solar Domiciliar",
             summary: "Bello Horizonte Managua.",
             images: [
-                { src: "img/domiciliar_bh3.png", caption: "Sistema Híbrido con Almacenamiento con Baterías." },
-                { src: "img/domiciliar_bh1.png", caption: "Monitoreo del Sistema las 24 horas." }
+                { src: "img/projects/domiciliar BH1-3.PNG", caption: "Sistema Híbrido con Almacenamiento con Baterías." },
+                { src: "img/projects/domiciliar BH1-2.PNG", caption: "Monitoreo del Sistema las 24 horas." }
             ],
             details: [
                 { heading: "Eficiencia Energética", text: "Aprovechamiento directo de la radiación solar." }
@@ -319,14 +342,86 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "Planta de Lavado y Secado Hospitalario",
             summary: "Instalación de lavadoras de montaje suave de alta extracción y secadoras industriales.",
             images: [
-                { src: "img/lavadora 2.png", caption: "Lavadora industrial de montaje suave Serie E." },
-                { src: "img/secadora 5.png", caption: "Secadora industrial de alta capacidad." }
+                { src: "img/laundry/lavadora_2.png", caption: "Lavadora industrial de montaje suave Serie E." },
+                { src: "img/laundry/secadora_1.png", caption: "Secadora industrial de alta capacidad." }
             ],
             details: [
                 { heading: "Ahorro de Agua y Energía", text: "Tecnología de extracción de alta velocidad." }
             ]
+        },
+        proj5: {
+            category: "Calentadores de Agua",
+            title: "Sistemas Térmicos Solares y Calentadores de Paso",
+            summary: "Soluciones eficientes de calentamiento de agua residencial, hotelero e industrial con tecnología Chromagen y Rinnai.",
+            images: [
+                { src: "img/heaters/TERMOSIFON.png", caption: "Sistema solar térmico Chromagen Termosifón." },
+                { src: "img/heaters/calentador_V53e.png", caption: "Calentador a gas de paso continuo Rinnai." }
+            ],
+            details: [
+                { heading: "Ahorro Energético Comprobado", text: "Aprovechamiento óptimo de radiación solar térmica y combustión modulante de alta eficiencia." }
+            ]
+        },
+        proj6: {
+            category: "Sistemas de Filtrado de Agua",
+            title: "Soluciones de Filtración y Calidad del Agua",
+            summary: "Sistemas de filtración para hogares, comercios e instalaciones con alta exigencia operativa.",
+            images: [
+                { src: "img/brand/productos.png", caption: "Configuración de filtrado para agua limpia y segura." },
+                { src: "img/brand/acerca-de_cuman.png", caption: "Soporte técnico integral en todo Nicaragua." }
+            ],
+            details: [
+                { heading: "Protección y Rendimiento", text: "Ayuda a mantener la calidad del agua y proteger equipos sensibles." }
+            ]
         }
     };
+
+    // =========================================================================
+    // 7. MOTOR DE NAVEGACIÓN ENTRE PANELES Y RENDERIZADO DE PROYECTOS
+    // =========================================================================
+    const heroSliderSection = document.getElementById('heroSliderSection');
+    const felicitySection = document.getElementById('felicitySection');
+    const felicityDetailView = document.getElementById('felicityDetailView');
+    const felicityDetailTitle = document.getElementById('felicityDetailTitle');
+    const felicityDistinguishGrid = document.getElementById('felicityDistinguishGrid');
+    const felicitySpecsSubtitle = document.getElementById('felicitySpecsSubtitle');
+    const felicityMainImage = document.getElementById('felicityMainImage');
+    const felicityThumbnails = document.getElementById('felicityThumbnails');
+    const felicityTableBody = document.getElementById('felicityTableBody');
+    const felicityPdfBtn = document.getElementById('felicityPdfBtn');
+
+    const btnPrevImg = document.getElementById('btnPrevImg');
+    const btnNextImg = document.getElementById('btnNextImg');
+
+    const catalogGrid = document.getElementById('catalogGrid');
+    const solarBrandsGrid = document.getElementById('solarBrandsGrid');
+    const longiDetails = document.getElementById('longiDetails');
+    const brandsGrid = document.getElementById('brandsGrid');
+    const rinnaiSection = document.getElementById('rinnaiSection');
+    const titanSection = document.getElementById('titanSection');
+    const chromagenSection = document.getElementById('chromagenSection');
+    const lavanderiaSection = document.getElementById('lavanderiaSection');
+    const filtradoSection = document.getElementById('filtradoSection');
+    const aboutSection = document.getElementById('aboutSection');
+    const contactSection = document.getElementById('contactSection');
+
+    const allPanels = document.querySelectorAll('.view-panel');
+    const allSubPanels = document.querySelectorAll('.subview-panel');
+
+    let currentImages = [];
+    let currentImgIndex = 0;
+    let autoPlayInterval = null;
+    const AUTOPLAY_DELAY = 3500;
+
+    function hideAllPanels() {
+        allPanels.forEach(panel => panel.classList.add('is-hidden'));
+        allSubPanels.forEach(subPanel => subPanel.classList.add('is-hidden'));
+        stopAutoPlay();
+        stopHeroAutoPlay();
+    }
+
+    function showPanel(panelElement) {
+        if (panelElement) panelElement.classList.remove('is-hidden');
+    }
 
     function openProjectInAbout(targetProjKey = null) {
         const container = document.getElementById('aboutProjectsContainer');
@@ -335,20 +430,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             Object.keys(projectsData).forEach(key => {
                 const proj = projectsData[key];
-
                 const card = document.createElement('div');
                 card.className = 'glass-project-individual-card';
                 card.id = `project-card-${key}`;
 
-                let detailsHtml = '';
-                proj.details.forEach(block => {
-                    detailsHtml += `
-                        <div class="proj-desc-block">
-                            <h4>${block.heading}</h4>
-                            <p>${block.text}</p>
-                        </div>
-                    `;
-                });
+                const detailsHtml = proj.details.map(block => `
+                    <div class="proj-desc-block">
+                        <h4>${block.heading}</h4>
+                        <p>${block.text}</p>
+                    </div>
+                `).join('');
 
                 card.innerHTML = `
                     <div class="individual-card-header">
@@ -372,14 +463,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.className = 'proj-gallery-item';
                     item.innerHTML = `
                         <div class="proj-gallery-img-container">
-                            <img src="${imgObj.src}" alt="${proj.title}" onerror="this.src='img/fondo.jpg'">
+                            <img src="${imgObj.src}" alt="${proj.title}" onerror="this.src='img/brand/fondo.jpg'">
                             <span class="zoom-hint-badge">&#128269; Ampliar</span>
                         </div>
                         <div class="proj-gallery-caption">${imgObj.caption}</div>
                     `;
-                    item.addEventListener('click', () => {
-                        openLightbox(projectGalleryList, imgIdx);
-                    });
+                    item.addEventListener('click', () => openLightbox(projectGalleryList, imgIdx));
                     galleryEl.appendChild(item);
                 });
 
@@ -388,65 +477,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         hideAllPanels();
+        setActiveNav('navNosotros');
         changeBackground(FONDOS.acerca);
         showPanel(aboutSection);
 
         if (targetProjKey) {
             setTimeout(() => {
                 const targetCard = document.getElementById(`project-card-${targetProjKey}`);
-                if (targetCard) {
-                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
         } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTopSmooth();
         }
-    }
-
-    // Galería de Productos
-    let currentImages = [];
-    let currentImgIndex = 0;
-    let autoPlayInterval = null;
-    const AUTOPLAY_DELAY = 3500;
-
-    const heroSliderSection = document.getElementById('heroSliderSection');
-    const felicitySection = document.getElementById('felicitySection');
-    const felicityDetailView = document.getElementById('felicityDetailView');
-    const felicityDetailTitle = document.getElementById('felicityDetailTitle');
-    const felicityDistinguishGrid = document.getElementById('felicityDistinguishGrid');
-    const felicitySpecsSubtitle = document.getElementById('felicitySpecsSubtitle');
-    const felicityMainImage = document.getElementById('felicityMainImage');
-    const felicityThumbnails = document.getElementById('felicityThumbnails');
-    const felicityTableBody = document.getElementById('felicityTableBody');
-    const felicityPdfBtn = document.getElementById('felicityPdfBtn');
-    const galleryContainer = document.getElementById('galleryContainer');
-
-    const btnPrevImg = document.getElementById('btnPrevImg');
-    const btnNextImg = document.getElementById('btnNextImg');
-
-    const catalogGrid = document.getElementById('catalogGrid');
-    const solarBrandsGrid = document.getElementById('solarBrandsGrid');
-    const longiDetails = document.getElementById('longiDetails');
-    const brandsGrid = document.getElementById('brandsGrid');
-    const rinnaiSection = document.getElementById('rinnaiSection');
-    const titanSection = document.getElementById('titanSection');
-    const chromagenSection = document.getElementById('chromagenSection');
-    const lavanderiaSection = document.getElementById('lavanderiaSection');
-    const aboutSection = document.getElementById('aboutSection');
-    const contactSection = document.getElementById('contactSection');
-
-    const allPanels = document.querySelectorAll('.view-panel');
-    const allSubPanels = document.querySelectorAll('.subview-panel');
-
-    function hideAllPanels() {
-        allPanels.forEach(panel => panel.classList.add('is-hidden'));
-        allSubPanels.forEach(subPanel => subPanel.classList.add('is-hidden'));
-        stopAutoPlay();
-        stopHeroAutoPlay();
-    }
-
-    function showPanel(panelElement) {
-        if (panelElement) panelElement.classList.remove('is-hidden');
     }
 
     function loadFelicityProduct(prodKey) {
@@ -479,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         hideAllPanels();
         showPanel(felicityDetailView);
+        scrollToTopSmooth();
     }
 
     function updateGalleryImage() {
@@ -504,36 +547,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function nextImage() {
-        if (currentImages.length <= 1) return;
-        currentImgIndex = (currentImgIndex + 1) % currentImages.length;
-        updateGalleryImage();
-    }
-
-    function prevImage() {
-        if (currentImages.length <= 1) return;
-        currentImgIndex = (currentImgIndex - 1 + currentImages.length) % currentImages.length;
-        updateGalleryImage();
-    }
-
-    function startAutoPlay() {
-        stopAutoPlay();
-        if (currentImages.length > 1) {
-            autoPlayInterval = setInterval(nextImage, AUTOPLAY_DELAY);
-        }
-    }
-
-    function stopAutoPlay() {
-        if (autoPlayInterval) {
-            clearInterval(autoPlayInterval);
-            autoPlayInterval = null;
-        }
-    }
-
-    function resetAutoPlay() {
-        stopAutoPlay();
-        startAutoPlay();
-    }
+    function nextImage() { if (currentImages.length > 1) { currentImgIndex = (currentImgIndex + 1) % currentImages.length; updateGalleryImage(); } }
+    function prevImage() { if (currentImages.length > 1) { currentImgIndex = (currentImgIndex - 1 + currentImages.length) % currentImages.length; updateGalleryImage(); } }
+    function startAutoPlay() { stopAutoPlay(); if (currentImages.length > 1) autoPlayInterval = setInterval(nextImage, AUTOPLAY_DELAY); }
+    function stopAutoPlay() { if (autoPlayInterval) { clearInterval(autoPlayInterval); autoPlayInterval = null; } }
+    function resetAutoPlay() { stopAutoPlay(); startAutoPlay(); }
 
     if (btnNextImg) btnNextImg.addEventListener('click', () => { nextImage(); resetAutoPlay(); });
     if (btnPrevImg) btnPrevImg.addEventListener('click', () => { prevImage(); resetAutoPlay(); });
@@ -543,21 +561,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (el) el.addEventListener(event, callback);
     };
 
-    // Eventos de Navegación
+    // Enlaces del Menú Principal
     bindEvent('navInicio', 'click', (e) => {
         e.preventDefault();
         hideAllPanels();
+        setActiveNav('navInicio');
         changeBackground(FONDOS.inicio);
         showPanel(heroSliderSection);
         startHeroAutoPlay();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTopSmooth();
     });
 
     bindEvent('navProductos', 'click', (e) => {
         e.preventDefault();
         hideAllPanels();
+        setActiveNav('navProductos');
         changeBackground(FONDOS.productos);
         showPanel(catalogGrid);
+        scrollToTopSmooth();
     });
 
     bindEvent('navNosotros', 'click', (e) => {
@@ -568,43 +589,41 @@ document.addEventListener('DOMContentLoaded', () => {
     bindEvent('navContacto', 'click', (e) => {
         e.preventDefault();
         hideAllPanels();
+        setActiveNav('navContacto');
         changeBackground(FONDOS.contacto);
         showPanel(contactSection);
+        scrollToTopSmooth();
     });
 
-    bindEvent('btnSelectEnergiaSolar', 'click', () => { hideAllPanels(); changeBackground(FONDOS.solar); showPanel(solarBrandsGrid); });
-    bindEvent('btnBrandLongi', 'click', () => { hideAllPanels(); showPanel(longiDetails); });
-    bindEvent('btnBrandFelicity', 'click', () => { hideAllPanels(); showPanel(felicitySection); });
-    bindEvent('btnSelectCalentadores', 'click', () => { hideAllPanels(); changeBackground(FONDOS.calentadores); showPanel(brandsGrid); });
-    bindEvent('btnBrandRinnai', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiTypeSelector')); });
-    bindEvent('btnRinnaiExternos', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiExternosList')); });
-    bindEvent('btnRinnaiInternos', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiInternosList')); });
-    bindEvent('btnBrandNiagaraTitan', 'click', () => { hideAllPanels(); showPanel(titanSection); });
-    bindEvent('btnBrandChromagen', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenTypeSelector')); });
-    bindEvent('btnChromagenTermosifon', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenTermosifonList')); });
-    bindEvent('btnChromagenForzados', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenForzadosList')); });
-    bindEvent('btnSelectLavanderia', 'click', () => { hideAllPanels(); changeBackground(FONDOS.lavanderia); showPanel(lavanderiaSection); showPanel(document.getElementById('lavanderiaTypeSelector')); });
-    bindEvent('btnLavanderiaLavadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('lavadorasList')); });
-    bindEvent('btnLavanderiaSecadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('secadorasList')); });
+    // Navegación interna de Productos
+    bindEvent('btnSelectEnergiaSolar', 'click', () => { hideAllPanels(); changeBackground(FONDOS.solar); showPanel(solarBrandsGrid); scrollToTopSmooth(); });
+    bindEvent('btnBrandLongi', 'click', () => { hideAllPanels(); showPanel(longiDetails); scrollToTopSmooth(); });
+    bindEvent('btnBrandFelicity', 'click', () => { hideAllPanels(); showPanel(felicitySection); scrollToTopSmooth(); });
+    bindEvent('btnSelectCalentadores', 'click', () => { hideAllPanels(); changeBackground(FONDOS.calentadores); showPanel(brandsGrid); scrollToTopSmooth(); });
+    bindEvent('btnBrandRinnai', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiTypeSelector')); scrollToTopSmooth(); });
+    bindEvent('btnRinnaiExternos', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiExternosList')); scrollToTopSmooth(); });
+    bindEvent('btnRinnaiInternos', 'click', () => { hideAllPanels(); showPanel(rinnaiSection); showPanel(document.getElementById('rinnaiInternosList')); scrollToTopSmooth(); });
+    bindEvent('btnBrandNiagaraTitan', 'click', () => { hideAllPanels(); showPanel(titanSection); scrollToTopSmooth(); });
+    bindEvent('btnBrandChromagen', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenTypeSelector')); scrollToTopSmooth(); });
+    bindEvent('btnChromagenTermosifon', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenTermosifonList')); scrollToTopSmooth(); });
+    bindEvent('btnChromagenForzados', 'click', () => { hideAllPanels(); showPanel(chromagenSection); showPanel(document.getElementById('chromagenForzadosList')); scrollToTopSmooth(); });
+    bindEvent('btnSelectLavanderia', 'click', () => { hideAllPanels(); changeBackground(FONDOS.lavanderia); showPanel(lavanderiaSection); showPanel(document.getElementById('lavanderiaTypeSelector')); scrollToTopSmooth(); });
+    bindEvent('btnLavanderiaLavadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('lavadorasList')); scrollToTopSmooth(); });
+    bindEvent('btnLavanderiaSecadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('secadorasList')); scrollToTopSmooth(); });
+    bindEvent('btnSelectFiltrado', 'click', () => { hideAllPanels(); changeBackground(FONDOS.filtrado); showPanel(filtradoSection); scrollToTopSmooth(); });
 
     bindEvent('btnFelicityProd1', 'click', () => loadFelicityProduct('prod1'));
     bindEvent('btnFelicityProd2', 'click', () => loadFelicityProduct('prod2'));
     bindEvent('btnFelicityProd3', 'click', () => loadFelicityProduct('prod3'));
     bindEvent('btnFelicityProd4', 'click', () => loadFelicityProduct('prod4'));
 
-    document.querySelectorAll('.btn-project-detail').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const projKey = e.currentTarget.getAttribute('data-project');
-            openProjectInAbout(projKey);
-        });
-    });
-
     bindEvent('btnBackToHomeFromAbout', 'click', () => {
         hideAllPanels();
+        setActiveNav('navInicio');
         changeBackground(FONDOS.inicio);
         showPanel(heroSliderSection);
         startHeroAutoPlay();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTopSmooth();
     });
 
     bindEvent('btnBackToMainCatalogFromSolar', 'click', () => { hideAllPanels(); changeBackground(FONDOS.productos); showPanel(catalogGrid); });
@@ -622,11 +641,34 @@ document.addEventListener('DOMContentLoaded', () => {
     bindEvent('btnBackToMainFromLavanderia', 'click', () => { hideAllPanels(); changeBackground(FONDOS.productos); showPanel(catalogGrid); });
     bindEvent('btnBackToLavanderiaFromLavadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('lavanderiaTypeSelector')); });
     bindEvent('btnBackToLavanderiaFromSecadoras', 'click', () => { hideAllPanels(); showPanel(lavanderiaSection); showPanel(document.getElementById('lavanderiaTypeSelector')); });
+    bindEvent('btnBackToMainFromFiltrado', 'click', () => { hideAllPanels(); changeBackground(FONDOS.productos); showPanel(catalogGrid); });
 
+    // Formulario de Contacto
+    const contactForm = document.getElementById('contactQuoteForm');
+    const contactStatus = document.getElementById('contactFormStatus');
+    if (contactForm && contactStatus) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('contactName');
+            const phoneInput = document.getElementById('contactPhone');
+            const categorySelect = document.getElementById('contactCategory');
+
+            if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+                contactStatus.textContent = "Por favor completa tu nombre y teléfono para contactarte.";
+                return;
+            }
+
+            contactStatus.textContent = `Solicitud registrada para ${nameInput.value.trim()} (${categorySelect.value}). Cuando conectemos correo o WhatsApp, enviará directo al equipo.`;
+            contactForm.reset();
+        });
+    }
+
+    // Inicialización al cargar la página
     function initApp() {
         initHeroSlider();
-        initHomeLightboxTriggers();
+        initCategoryExpandingSliders();
         hideAllPanels();
+        setActiveNav('navInicio');
         changeBackground(FONDOS.inicio);
         showPanel(heroSliderSection);
         startHeroAutoPlay();
