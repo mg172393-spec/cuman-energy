@@ -1,26 +1,51 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // =========================================================================
-    // 1. GESTIÓN DE FONDOS DE PANTALLA POR SECCIÓN (CARPETA img/brand/)
-    // =========================================================================
+    // =====================================================================
+    // 1. FONDOS DE TRANSICIÓN POR OPCIÓN (INICIO, PRODUCTOS, ACERCA, CONTACTO)
+    //    Aquí defines qué imagen de fondo se usa al entrar a cada opción.
+    //    Ruta base desde js/script.js: 'img/...'
+    // =====================================================================
     const FONDOS = {
-        inicio: 'img/brand/inicio.jpg',
-        productos: 'img/brand/acerca-de_cuman.png',
-        acerca: 'img/brand/productos.png',
-        contacto: 'img/brand/contacto.jpg',
-        solar: 'img/brand/acerca-de_cuman.png',
-        calentadores: 'img/brand/acerca-de_cuman.png',
-        lavanderia: 'img/brand/acerca-de_cuman.png',
-        filtrado: 'img/brand/acerca-de_cuman.png'
+        inicio:       'img/brand/inicio.jpg',          // Fondo al seleccionar INICIO
+        productos:    'img/brand/acerca-de_cuman.png', // Fondo al seleccionar PRODUCTOS
+        acerca:       'img/brand/productos.png',       // Fondo al seleccionar ACERCA DE CUMAN
+        contacto:     'img/brand/contacto.jpg',        // Fondo al seleccionar CONTACTO
+        solar:        'img/brand/acerca-de_cuman.png', // Fondo subvista Energía Solar
+        calentadores: 'img/brand/acerca-de_cuman.png', // Fondo subvista Calentadores de Agua
+        lavanderia:   'img/brand/acerca-de_cuman.png', // Fondo subvista Lavandería Industrial
+        filtrado:     'img/brand/acerca-de_cuman.png'  // Fondo subvista Sistemas de Filtrado de Agua
     };
 
+    const bgLayer = document.getElementById('bgTransitionLayer');
+    let currentBgUrl = FONDOS.inicio;
+    let bgSwitchTimer = null;
+
     function changeBackground(bgUrl) {
-        if (!bgUrl) return;
-        const img = new Image();
-        img.src = bgUrl;
-        img.onload = () => {
-            document.body.style.backgroundImage = `url('${bgUrl}')`;
+        if (!bgUrl || !bgLayer) return;
+        if (bgUrl === currentBgUrl && bgLayer.style.backgroundImage) return;
+
+        const preloader = new Image();
+        preloader.src = bgUrl;
+
+        const applyBg = () => {
+            currentBgUrl = bgUrl;
+            clearTimeout(bgSwitchTimer);
+            bgLayer.classList.add('is-switching');
+
+            bgSwitchTimer = setTimeout(() => {
+                bgLayer.style.backgroundImage = `url('${bgUrl}')`;
+                requestAnimationFrame(() => {
+                    bgLayer.classList.remove('is-switching');
+                });
+            }, 180);
         };
+
+        if (preloader.complete) {
+            applyBg();
+        } else {
+            preloader.onload = applyBg;
+            preloader.onerror = applyBg;
+        }
     }
 
     function setActiveNav(navId) {
@@ -33,9 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
+    // =====================================================================
     // 2. MODAL LIGHTBOX (VISOR DE FOTOGRAFÍAS AMPLIADAS)
-    // =========================================================================
+    // =====================================================================
     let lightboxItems = [];
     let currentLightboxIndex = 0;
 
@@ -105,9 +130,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    // =========================================================================
-    // 3. SLIDER PANORÁMICO SUPERIOR DE INICIO
-    // =========================================================================
+    // =====================================================================
+    // 3. SLIDER DE PRESENTACIÓN DE INICIO
+    //    Edita aquí los textos que acompañan cada diapositiva del slider.
+    //    Las imágenes correspondientes van en index.html (#sliderWrapperContainer).
+    // =====================================================================
     let startHeroAutoPlayFunc = null;
     let stopHeroAutoPlayFunc = null;
 
@@ -190,9 +217,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function startHeroAutoPlay() { if (startHeroAutoPlayFunc) startHeroAutoPlayFunc(); }
     function stopHeroAutoPlay() { if (stopHeroAutoPlayFunc) stopHeroAutoPlayFunc(); }
 
-    // =========================================================================
-    // 4. ANIMACIÓN DE TARJETAS EXPANDIBLES POR CATEGORÍA EN INICIO
-    // =========================================================================
+    // =====================================================================
+    // 4. TARJETAS EXPANDIBLES POR CATEGORÍA EN INICIO
+    // =====================================================================
     function initCategoryExpandingSliders() {
         const stages = document.querySelectorAll('[data-cat-slider]');
 
@@ -236,9 +263,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================================
-    // 5. BASES DE DATOS DE PRODUCTOS FELICITY
-    // =========================================================================
+    // =====================================================================
+    // 5. DATOS DE PRODUCTOS FELICITYSOLAR
+    //    En cada prodX -> images: [...] pones las fotos de galería del equipo.
+    //    En pdf: '...' pones la ruta de su ficha técnica PDF.
+    // =====================================================================
     const felicityData = {
         prod1: {
             title: "Inversor Híbrido IVGM3~12kW-P3G2",
@@ -295,9 +324,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // =========================================================================
-    // 6. BASE DE DATOS DE PROYECTOS (SECCIÓN "ACERCA DE CUMAN")
-    // =========================================================================
+    // =====================================================================
+    // 6. DATOS DE PROYECTOS EN "ACERCA DE CUMAN"
+    //    Cada proyecto tiene su galería images: [{ src: '...', caption: '...' }]
+    //    que se muestra en Acerca de Cuman y se abre en el Lightbox al tocarla.
+    // =====================================================================
     const projectsData = {
         proj1: {
             category: "Solar Industrial",
@@ -375,9 +406,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // =========================================================================
+    // =====================================================================
     // 7. MOTOR DE NAVEGACIÓN ENTRE PANELES Y RENDERIZADO DE PROYECTOS
-    // =========================================================================
+    // =====================================================================
     const heroSliderSection = document.getElementById('heroSliderSection');
     const felicitySection = document.getElementById('felicitySection');
     const felicityDetailView = document.getElementById('felicityDetailView');
@@ -669,7 +700,10 @@ document.addEventListener('DOMContentLoaded', () => {
         initCategoryExpandingSliders();
         hideAllPanels();
         setActiveNav('navInicio');
-        changeBackground(FONDOS.inicio);
+        if (bgLayer) {
+            bgLayer.style.backgroundImage = `url('${FONDOS.inicio}')`;
+            currentBgUrl = FONDOS.inicio;
+        }
         showPanel(heroSliderSection);
         startHeroAutoPlay();
     }
