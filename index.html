@@ -8,26 +8,39 @@
 </head>
 <body class="site-body">
 
-    <!-- ========================================================================= -->
-    <!-- 1. CABECERA PRINCIPAL                                                     -->
-    <!-- ========================================================================= -->
+    <!-- ===================================================================== -->
+    <!-- CAPA DE FONDO DE TRANSICIÓN PARA CADA OPCIÓN DE MENÚ                 -->
+    <!-- El fondo real se controla desde js/script.js -> objeto FONDOS.        -->
+    <!-- Referencias de imágenes de fondo por opción:                          -->
+    <!--   - Inicio:           img/brand/inicio.jpg                          -->
+    <!--   - Productos:        img/brand/acerca-de_cuman.png                 -->
+    <!--   - Acerca de Cuman:  img/brand/productos.png                       -->
+    <!--   - Contacto:         img/brand/contacto.jpg                        -->
+    <!-- ===================================================================== -->
+    <div id="bgTransitionLayer" class="bg-transition-layer" aria-hidden="true"></div>
+    <div class="bg-scrim-overlay" aria-hidden="true"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABECERA PRINCIPAL: LOGO SVG CONSTRUCCIÓN/DESTRUCCIÓN + ENERGÍA   -->
+    <!-- ===================================================================== -->
     <header class="site-header">
         <div class="header-container">
             <div class="brand-container">
                 <div class="logo-area">
-                    <svg class="cuman-logo-svg" viewBox="0 0 96 96" width="72" height="72" role="img" aria-label="Isotipo Cuman Energy">
+                    <!-- Isotipo SVG animado: se construye, brilla con energía y se disuelve -->
+                    <svg class="cuman-logo-svg" viewBox="0 0 96 96" width="72" height="72" role="img" aria-label="Isotipo Cuman Energy animado">
                         <defs>
                             <linearGradient id="cumanLimeGrad" x1="0%" y1="0%" x2="100%" y2="85%">
                                 <stop offset="0%" stop-color="#b8ff2c" />
                                 <stop offset="55%" stop-color="#84e615" />
-                                <stop offset="100%" stop-color="#22c55e" />
+                                <stop offset="100%" stop-color="#00e699" />
                             </linearGradient>
                             <linearGradient id="cumanBlueGrad" x1="0%" y1="100%" x2="100%" y2="20%">
                                 <stop offset="0%" stop-color="#0284c7" />
                                 <stop offset="100%" stop-color="#00d2ff" />
                             </linearGradient>
-                            <filter id="cumanGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                            <filter id="cumanEnergyAura" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
                                 <feMerge>
                                     <feMergeNode in="blur" />
                                     <feMergeNode in="SourceGraphic" />
@@ -35,25 +48,40 @@
                             </filter>
                         </defs>
 
-                        <!-- Arco principal tipo "C" en verde lima -->
+                        <!-- Halo energético envolvente -->
+                        <circle
+                            class="cuman-energy-halo"
+                            cx="48"
+                            cy="48"
+                            r="41"
+                            fill="none"
+                            stroke="#00e699"
+                            stroke-width="1.6"
+                            stroke-dasharray="18 10 6 12"
+                        />
+
+                        <!-- Arco principal tipo "C" (se construye y disuelve con trazo animado) -->
                         <path
                             class="cuman-ring-lime"
+                            pathLength="100"
                             d="M 74 22 A 34 34 0 1 0 54 81"
                             fill="none"
                             stroke="url(#cumanLimeGrad)"
                             stroke-width="11"
-                            stroke-linecap="butt"
-                            filter="url(#cumanGlow)"
+                            stroke-linecap="round"
+                            filter="url(#cumanEnergyAura)"
                         />
 
-                        <!-- Segmento inferior azul/cian -->
+                        <!-- Segmento inferior azul/cian (se construye y disuelve con energía) -->
                         <path
                             class="cuman-ring-blue"
+                            pathLength="100"
                             d="M 59 80 A 34 34 0 0 0 80 62"
                             fill="none"
                             stroke="url(#cumanBlueGrad)"
                             stroke-width="11"
-                            stroke-linecap="butt"
+                            stroke-linecap="round"
+                            filter="url(#cumanEnergyAura)"
                         />
 
                         <!-- Barra central superior (amarillo) -->
@@ -86,6 +114,7 @@
                 </div>
             </div>
 
+            <!-- Menú de navegación principal (cada opción activa su vista y su fondo de transición) -->
             <nav class="main-nav" aria-label="Navegación principal">
                 <ul>
                     <li><a href="#inicio" id="navInicio" class="is-active">Inicio</a></li>
@@ -97,32 +126,37 @@
         </div>
     </header>
 
-    <!-- ========================================================================= -->
-    <!-- 2. ESLOGAN DE MARCA                                                       -->
-    <!-- ========================================================================= -->
+    <!-- ===================================================================== -->
+    <!-- 2. ESLOGAN DE MARCA                                                   -->
+    <!-- ===================================================================== -->
     <section class="hero-slogan-section">
         <h1 class="slogan-hero">ENERGÍA INTELIGENTE PARA TODA NICARAGUA</h1>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- 3. VISTA DE INICIO (HERO SLIDER + CATEGORÍAS DE PROYECTOS)                -->
-    <!-- ========================================================================= -->
+    <!-- ===================================================================== -->
+    <!-- 3. VISTA DE INICIO: SLIDER DE PRESENTACIÓN + PROYECTOS POR CATEGORÍA  -->
+    <!-- ===================================================================== -->
     <section id="heroSliderSection" class="hero-slider-container view-panel">
 
-        <!-- 3A. SLIDER PANORÁMICO SUPERIOR -->
+        <!-- 3A. SLIDER DE PRESENTACIÓN DE INICIO                                -->
+        <!-- Pon aquí las imágenes panorámicas o de presentación de Inicio:       -->
+        <!--   - Slide 0: img/slider/slider_pzcentro.jpg (respaldo: img/brand/fondo.jpg) -->
+        <!--   - Slide 1: img/brand/logo primario2.png (respaldo: img/slider/produc.png) -->
+        <!--   - Slide 2: img/slider/produc.png (respaldo: img/brand/fondo.jpg) -->
+        <!--   - Slide 3: Logos aliados en img/brand/ (Chromagen, Rinnai, Felicity, LONGi) -->
         <div class="slider-wrapper" id="sliderWrapperContainer">
             <div class="slide-item active" data-index="0">
-                <img src="img/slider/slider_pzcentro.jpg" alt="Energía Solar Cuman" class="slide-bg" onerror="this.src='img/brand/fondo.jpg'">
+                <img src="img/slider/slider_pzcentro.jpg" alt="Presentación Inicio 1 - Edificio Verde" class="slide-bg" onerror="this.src='img/brand/fondo.jpg'">
             </div>
 
             <div class="slide-item" data-index="1">
                 <div class="slide-multi-group">
-                    <img src="img/brand/logo primario2.png" alt="Soluciones Integrales" onerror="this.src='img/slider/produc.png'">
+                    <img src="img/brand/logo primario2.png" alt="Presentación Inicio 2 - Soluciones Integrales" onerror="this.src='img/slider/produc.png'">
                 </div>
             </div>
 
             <div class="slide-item" data-index="2">
-                <img src="img/slider/produc.png" alt="Soluciones Comerciales Cuman" class="slide-bg" onerror="this.src='img/brand/fondo.jpg'">
+                <img src="img/slider/produc.png" alt="Presentación Inicio 3 - Equipos Comerciales" class="slide-bg" onerror="this.src='img/brand/fondo.jpg'">
             </div>
 
             <div class="slide-item" data-index="3">
@@ -147,14 +181,16 @@
 
         <div class="slider-dots" id="heroDots"></div>
 
-        <!-- 3B. PROYECTOS DESTACADOS POR CATEGORÍA -->
+        <!-- 3B. TARJETAS DE PROYECTOS EN INICIO                                 -->
+        <!-- Cada tarjeta usa background-image: url('...') y su botón          -->
+        <!-- data-project="projX" abre la ficha en "Acerca de Cuman".            -->
         <div class="home-projects-wrapper">
             <div class="section-divider-header">
                 <h3>Proyectos Destacados en Nicaragua</h3>
                 <p>Explora nuestras instalaciones por sector y selecciona "Ver Proyecto" para conocer los detalles técnicos.</p>
             </div>
 
-            <!-- CATEGORÍA 1: SOLAR INDUSTRIAL -->
+            <!-- CATEGORÍA 1: SOLAR INDUSTRIAL (imágenes en img/projects/) -->
             <div class="project-category-section">
                 <div class="category-header-bar">
                     <span class="cat-indicator"></span>
@@ -164,6 +200,7 @@
 
                 <div class="expanding-cat-stage" data-cat-slider>
                     <div class="expanding-cat-track">
+                        <!-- Imagen tarjeta 1: img/projects/bautista.jpg -->
                         <div class="cat-exp-card" style="background-image: url('img/projects/bautista.jpg');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -174,6 +211,7 @@
                             </div>
                         </div>
 
+                        <!-- Imagen tarjeta 2: img/projects/uam.jpg -->
                         <div class="cat-exp-card" style="background-image: url('img/projects/uam.jpg');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -189,7 +227,7 @@
                 </div>
             </div>
 
-            <!-- CATEGORÍA 2: SOLAR RESIDENCIAL -->
+            <!-- CATEGORÍA 2: SOLAR RESIDENCIAL (imágenes en img/projects/) -->
             <div class="project-category-section">
                 <div class="category-header-bar">
                     <span class="cat-indicator"></span>
@@ -199,6 +237,7 @@
 
                 <div class="expanding-cat-stage" data-cat-slider>
                     <div class="expanding-cat-track">
+                        <!-- Imagen tarjeta 1: img/projects/domiciliar BH.png -->
                         <div class="cat-exp-card" style="background-image: url('img/projects/domiciliar BH.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -209,6 +248,7 @@
                             </div>
                         </div>
 
+                        <!-- Imagen tarjeta 2: img/projects/domiciliar BH1-3.PNG -->
                         <div class="cat-exp-card" style="background-image: url('img/projects/domiciliar BH1-3.PNG');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -224,7 +264,7 @@
                 </div>
             </div>
 
-            <!-- CATEGORÍA 3: LAVANDERÍA -->
+            <!-- CATEGORÍA 3: LAVANDERÍA INDUSTRIAL (imágenes en img/laundry/) -->
             <div class="project-category-section">
                 <div class="category-header-bar">
                     <span class="cat-indicator"></span>
@@ -234,6 +274,7 @@
 
                 <div class="expanding-cat-stage" data-cat-slider>
                     <div class="expanding-cat-track">
+                        <!-- Imagen tarjeta 1: img/laundry/lavadora_2.png -->
                         <div class="cat-exp-card" style="background-image: url('img/laundry/lavadora_2.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -244,6 +285,7 @@
                             </div>
                         </div>
 
+                        <!-- Imagen tarjeta 2: img/laundry/secadora_1.png -->
                         <div class="cat-exp-card" style="background-image: url('img/laundry/secadora_1.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -259,7 +301,7 @@
                 </div>
             </div>
 
-            <!-- CATEGORÍA 4: CALENTADORES DE AGUA -->
+            <!-- CATEGORÍA 4: CALENTADORES DE AGUA (imágenes en img/heaters/) -->
             <div class="project-category-section">
                 <div class="category-header-bar">
                     <span class="cat-indicator"></span>
@@ -269,6 +311,7 @@
 
                 <div class="expanding-cat-stage" data-cat-slider>
                     <div class="expanding-cat-track">
+                        <!-- Imagen tarjeta 1: img/heaters/TERMOSIFON.png -->
                         <div class="cat-exp-card" style="background-image: url('img/heaters/TERMOSIFON.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -279,6 +322,7 @@
                             </div>
                         </div>
 
+                        <!-- Imagen tarjeta 2: img/heaters/calentador_V53e.png -->
                         <div class="cat-exp-card" style="background-image: url('img/heaters/calentador_V53e.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -294,7 +338,7 @@
                 </div>
             </div>
 
-            <!-- CATEGORÍA 5: SISTEMAS DE FILTRADO DE AGUA -->
+            <!-- CATEGORÍA 5: SISTEMAS DE FILTRADO DE AGUA (imágenes de referencia) -->
             <div class="project-category-section">
                 <div class="category-header-bar">
                     <span class="cat-indicator"></span>
@@ -304,6 +348,7 @@
 
                 <div class="expanding-cat-stage" data-cat-slider>
                     <div class="expanding-cat-track">
+                        <!-- Cambia por tu foto de filtrado: ej. img/filtration/filtro_residencial.png -->
                         <div class="cat-exp-card" style="background-image: url('img/brand/productos.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -314,6 +359,7 @@
                             </div>
                         </div>
 
+                        <!-- Cambia por tu foto comercial: ej. img/filtration/filtro_comercial.png -->
                         <div class="cat-exp-card" style="background-image: url('img/brand/acerca-de_cuman.png');">
                             <div class="cat-exp-overlay"></div>
                             <div class="cat-exp-content">
@@ -331,13 +377,14 @@
         </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- 4. CONTENEDOR DE PRODUCTOS, ACERCA DE CUMAN Y CONTACTO                    -->
-    <!-- ========================================================================= -->
+    <!-- ===================================================================== -->
+    <!-- 4. CONTENEDOR DE PRODUCTOS, ACERCA DE CUMAN Y CONTACTO                -->
+    <!-- ===================================================================== -->
     <main class="products-section" id="productos">
 
         <!-- 4A. Catálogo Principal de Categorías -->
         <div id="catalogGrid" class="catalog-grid view-panel is-hidden">
+            <!-- Imagen categoría Energía Solar: img/brand/sol_logo.png -->
             <div class="product-item-card" id="btnSelectEnergiaSolar" role="button" tabindex="0">
                 <div class="card-thumb"><img src="img/brand/sol_logo.png" alt="Energía Solar" class="card-img" onerror="this.src='img/products/panel.png'"></div>
                 <h3>Energía Solar</h3>
@@ -345,6 +392,7 @@
                 <span class="btn-select">EXPLORAR MARCAS &rarr;</span>
             </div>
 
+            <!-- Imagen categoría Calentadores de Agua: img/brand/calentador_logo.png -->
             <div class="product-item-card" id="btnSelectCalentadores" role="button" tabindex="0">
                 <div class="card-thumb"><img src="img/brand/calentador_logo.png" alt="Calentadores" class="card-img" onerror="this.src='img/heaters/TERMOSIFON.png'"></div>
                 <h3>Calentadores de Agua</h3>
@@ -352,6 +400,7 @@
                 <span class="btn-select">VER MARCAS &rarr;</span>
             </div>
 
+            <!-- Imagen categoría Lavandería Industrial: img/brand/lavadora_logo.png -->
             <div class="product-item-card" id="btnSelectLavanderia" role="button" tabindex="0">
                 <div class="card-thumb"><img src="img/brand/lavadora_logo.png" alt="Lavandería" class="card-img" onerror="this.src='img/laundry/lavadora_2.png'"></div>
                 <h3>Lavandería Industrial</h3>
@@ -359,6 +408,7 @@
                 <span class="btn-select">EXPLORAR LAVANDERÍA &rarr;</span>
             </div>
 
+            <!-- Imagen categoría Sistemas de Filtrado de Agua: img/brand/productos.png -->
             <div class="product-item-card" id="btnSelectFiltrado" role="button" tabindex="0">
                 <div class="card-thumb"><img src="img/brand/productos.png" alt="Sistemas de Filtrado de Agua" class="card-img" onerror="this.src='img/brand/fondo.jpg'"></div>
                 <h3>Sistemas de Filtrado de Agua</h3>
@@ -373,6 +423,7 @@
             <h3 class="subsection-title">Marcas en Energía Solar</h3>
 
             <div class="brands-grid">
+                <!-- Logo marca LONGi: img/brand/longi_logo.png -->
                 <div class="brand-card" id="btnBrandLongi" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/brand/longi_logo.png" alt="LONGi" class="card-img" onerror="this.src='img/products/panel.png'"></div>
                     <h4>LONGi Solar</h4>
@@ -380,6 +431,7 @@
                     <span class="btn-select">EXPLORAR LONGI &rarr;</span>
                 </div>
 
+                <!-- Logo marca Felicitysolar: img/brand/felicity_logo.png -->
                 <div class="brand-card" id="btnBrandFelicity" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/brand/felicity_logo.png" alt="Felicitysolar" class="card-img" onerror="this.src='img/products/IVGM312KLP3G2_2.png'"></div>
                     <h4>Felicitysolar</h4>
@@ -389,7 +441,7 @@
             </div>
         </div>
 
-        <!-- 4C. Detalle de Panel LONGi -->
+        <!-- 4C. Detalle de Panel LONGi (imagen en img/products/panel.png y PDF en pdf/) -->
         <div id="longiDetails" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToSolarBrandsFromLongi">&larr; Volver a Marcas de Energía Solar</button>
             <h2 class="detail-main-title">Panel Solar LR7-72HVH-645M</h2>
@@ -445,7 +497,7 @@
             </section>
         </div>
 
-        <!-- 4D. Selección de Productos Felicitysolar -->
+        <!-- 4D. Selección de Productos Felicitysolar (imágenes en img/products/) -->
         <div id="felicitySection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToSolarBrandsFromFelicity">&larr; Volver a Marcas de Energía Solar</button>
             <div class="brand-description-box">
@@ -453,21 +505,25 @@
                 <p class="brand-description-text">Seleccione un equipo para ver sus especificaciones, características y ficha técnica.</p>
             </div>
             <div class="felicity-preview-grid catalog-grid">
+                <!-- Prod 1: img/products/IVGM312KLP3G2_2.png -->
                 <div class="product-item-card" id="btnFelicityProd1" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/products/IVGM312KLP3G2_2.png" alt="Inversor Híbrido IVGM3~12kW-P3G2" class="card-img"></div>
                     <h4>Inversor Híbrido IVGM3~12kW-P3G2</h4>
                     <span class="btn-select">VER DETALLES &rarr;</span>
                 </div>
+                <!-- Prod 2: img/products/IVGM8~25kW-P3G3.png -->
                 <div class="product-item-card" id="btnFelicityProd2" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/products/IVGM8~25kW-P3G3.png" alt="Inversor Híbrido IVGM8~25kW-P3G3" class="card-img"></div>
                     <h4>Inversor Híbrido IVGM8~25kW-P3G3</h4>
                     <span class="btn-select">VER DETALLES &rarr;</span>
                 </div>
+                <!-- Prod 3: img/products/bateria 1 FLA48200-1.png -->
                 <div class="product-item-card" id="btnFelicityProd3" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/products/bateria 1 FLA48200-1.png" alt="Batería de Litio FLA 48171-EU" class="card-img"></div>
                     <h4>Batería de Litio FLA 48171-EU</h4>
                     <span class="btn-select">VER DETALLES &rarr;</span>
                 </div>
+                <!-- Prod 4: img/products/bateria 2 FLA48314-EU.82.png -->
                 <div class="product-item-card" id="btnFelicityProd4" role="button" tabindex="0">
                     <div class="card-thumb"><img src="img/products/bateria 2 FLA48314-EU.82.png" alt="Batería de Litio FLA 48314-EU" class="card-img"></div>
                     <h4>Batería de Litio FLA 48314-EU</h4>
@@ -476,7 +532,7 @@
             </div>
         </div>
 
-        <!-- 4E. Detalle Dinámico de Productos Felicitysolar -->
+        <!-- 4E. Detalle Dinámico de Productos Felicitysolar (galería y specs desde js/script.js -> felicityData) -->
         <div id="felicityDetailView" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToFelicityGrid">&larr; Volver a Productos Felicitysolar</button>
             <h2 id="felicityDetailTitle" class="detail-main-title">Nombre del Producto</h2>
@@ -512,7 +568,7 @@
             </section>
         </div>
 
-        <!-- 4F. Marcas de Calentadores -->
+        <!-- 4F. Marcas de Calentadores (logos en img/brand/) -->
         <div id="brandsGrid" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToMainCatalog">&larr; Volver al Catálogo Principal</button>
             <h3 class="subsection-title">Marcas Disponibles de Calentadores</h3>
@@ -538,7 +594,7 @@
             </div>
         </div>
 
-        <!-- 4G. Sección Rinnai -->
+        <!-- 4G. Sección Rinnai (selectores en img/brand/, modelos en img/heaters/) -->
         <div id="rinnaiSection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToBrandsFromRinnai">&larr; Volver a Marcas</button>
             <div class="brand-description-box">
@@ -600,7 +656,7 @@
             </div>
         </div>
 
-        <!-- 4H. Sección Niagara TITAN -->
+        <!-- 4H. Sección Niagara TITAN (imagen en img/heaters/TITAN_L85_N_120.png) -->
         <div id="titanSection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToBrandsFromTitan">&larr; Volver a Marcas</button>
             <div class="brand-description-box">
@@ -616,7 +672,7 @@
             </div>
         </div>
 
-        <!-- 4I. Sección Chromagen -->
+        <!-- 4I. Sección Chromagen (imágenes en img/heaters/) -->
         <div id="chromagenSection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToBrandsFromChromagen">&larr; Volver a Marcas</button>
             <div class="brand-description-box">
@@ -662,7 +718,7 @@
             </div>
         </div>
 
-        <!-- 4J. Sección Lavandería Industrial -->
+        <!-- 4J. Sección Lavandería Industrial (logos en img/brand/, equipos en img/laundry/) -->
         <div id="lavanderiaSection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToMainFromLavanderia">&larr; Volver al Catálogo Principal</button>
             <div class="brand-description-box">
@@ -727,7 +783,7 @@
             </div>
         </div>
 
-        <!-- 4J-2. Sección Sistemas de Filtrado de Agua -->
+        <!-- 4J-2. Sección Sistemas de Filtrado de Agua (coloca aquí tus fotos de filtros) -->
         <div id="filtradoSection" class="view-panel is-hidden">
             <button class="btn-back" id="btnBackToMainFromFiltrado">&larr; Volver al Catálogo Principal</button>
             <div class="brand-description-box">
@@ -736,11 +792,13 @@
             </div>
             <div class="models-grid">
                 <div class="model-card">
+                    <!-- Cambia src por tu imagen de filtro residencial -->
                     <div class="card-thumb"><img src="img/brand/productos.png" alt="Filtración Residencial" class="card-img"></div>
                     <h4>Filtración Domiciliar Multietapa</h4>
                     <p class="model-desc">Retención de sedimentos, cloro y olores para mayor calidad de agua en el hogar.</p>
                 </div>
                 <div class="model-card">
+                    <!-- Cambia src por tu imagen de filtro comercial -->
                     <div class="card-thumb"><img src="img/brand/acerca-de_cuman.png" alt="Protección Térmica y Comercial" class="card-img"></div>
                     <h4>Sistemas Comerciales y de Protección</h4>
                     <p class="model-desc">Diseñados para hoteles, clínicas y plantas que requieren caudal constante y menor sarro.</p>
@@ -748,7 +806,7 @@
             </div>
         </div>
 
-        <!-- 4K. Sección: Acerca de Cuman -->
+        <!-- 4K. Sección: Acerca de Cuman (proyectos cargados desde js/script.js -> projectsData) -->
         <div id="aboutSection" class="view-panel is-hidden">
             <div class="glass-about-banner">
                 <h3>Acerca de Cuman Energy</h3>
@@ -808,9 +866,9 @@
 
     </main>
 
-    <!-- ========================================================================= -->
-    <!-- 5. MODAL LIGHTBOX                                                         -->
-    <!-- ========================================================================= -->
+    <!-- ===================================================================== -->
+    <!-- 5. MODAL LIGHTBOX                                                     -->
+    <!-- ===================================================================== -->
     <div id="projectLightboxModal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
         <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
         <div class="lightbox-content">
